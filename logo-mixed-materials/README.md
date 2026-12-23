@@ -153,6 +153,7 @@ Alle Parameter stehen oben in `erfindergeist_rahmen.scad`, gruppiert für den Op
 | `organic_r` | Radius der Hohlkehlen an den Übergängen |
 | `fit_gap`, `bulb_clr` | Passungsluft |
 | `bed` | Druckbett. Die Datei prüft, ob Teil C darauf passt. |
+| `export_rot` | Drehung aller exportierten Teile um Z (Standard 90°, nur Vielfache von 90). Alle DXF und STL werden gleich gedreht und passen deshalb zueinander. Die Gesamtansicht bleibt liegend. |
 
 ## Dateien im Repository
 

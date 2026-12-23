@@ -15,6 +15,7 @@
 /* [Ansicht / Export] */
 part = "assembly"; // [assembly, A_3d, B_3d, C_base, C_text, E1_3d, E2_3d, F_3d, A_outline, A_pocket_plate, A_through, A_pocket_gear, A_pocket_bulb, A_holes, B_outline, B_text, E1_outline, E2_outline, check_overlap]
 explode = 0;       // Explosionsabstand der Gesamtansicht
+export_rot = 90;   // Drehung aller Exportteile um Z (Grad), Gesamtansicht bleibt liegend
 
 /* [Rahmen – A] */
 outer_w   = 500;
@@ -109,7 +110,9 @@ echo(str("Rahmen ", outer_w, " x ", outer_h, " x ", frame_t,
 // von export.sh für die Dateinamen gelesen
 echo(str("EXPORT pocket=", frame_t - ledge_t, " stock_b=", plate_t + relief, " plate=", plate_t));
 assert(plate_t >= 4, "Platten zu dünn: frame_t vergrößern oder ledge_t/relief/text_recess verkleinern");
-assert(c_w_max <= bed[0] && plate_h <= bed[1], "Teil C passt nicht aufs Druckbett");
+assert(export_rot % 90 == 0, "export_rot muss ein Vielfaches von 90 sein");
+c_quer = (export_rot / 90) % 2 != 0;   // C liegt gedreht auf dem Bett
+assert((c_quer ? plate_h : c_w_max) <= bed[0] && (c_quer ? c_w_max : plate_h) <= bed[1], "Teil C passt nicht aufs Druckbett");
 
 // ---------------------------------------------------------------------
 // Hilfen
@@ -262,6 +265,8 @@ module assembly() {
 }
 
 if (part == "assembly")      assembly();
+// Exportteile: alle gemeinsam um export_rot gedreht, damit die DXFs zueinander passen
+rotate([0, 0, export_rot]) {
 if (part == "A_3d")          frame3d();
 if (part == "B_3d")          B3d();
 if (part == "C_base")        Cbase3d();
@@ -280,5 +285,6 @@ if (part == "B_outline")     B2d();
 if (part == "B_text")        Btext2d();
 if (part == "E1_outline")    E1_2d();
 if (part == "E2_outline")    E2_2d();
+}
 // muss leer sein: Schriftzug berührt weder Zahnrad- noch Glühbirnen-Bereich
 if (part == "check_overlap") intersection() { logo2d(); offset(delta = fit_gap) features2d(); }
