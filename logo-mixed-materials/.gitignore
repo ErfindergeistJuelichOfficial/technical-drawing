@@ -1,0 +1,21 @@
+# generierte Fertigungsdateien
+out/
+
+# Vorschau-Renderings
+vorschau*.png
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Editor / System
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Claude Code lokale Einstellungen
+.claude/settings.local.json
