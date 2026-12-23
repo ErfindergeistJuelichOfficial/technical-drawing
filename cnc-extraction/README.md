@@ -18,7 +18,12 @@ Absaughaube für die Sorotec-CNC im Erfindergeist. Sie wird unter den Spindelhal
 |---|---|---|---|
 | A – Montageplatte | `out/absaugung_teilA_mount.stl` | PETG / PLA | wird unter den Spindelhalter geschraubt |
 | B – Saugglocke | `out/absaugung_teilB_glocke.stl` | PETG / PLA | Spiralkammer und Click&Clean-Buchse, oben offen (A ist der Deckel), hält magnetisch an A |
+| B – Saugglocke V2 | `out/absaugung_teilB_glocke_v2.stl` | PETG / PLA | Alternative ohne Bürste, mit geschlossenem Boden |
 | C – Bürste | `out/absaugung_teilC_buerste_15mm.stl` / `_25mm.stl` | TPU 95A | wird in die Nut von B gesteckt |
+
+V2 verwendet dieselbe Montageplatte A und behält den oberen Bereich von B bei. `shroud_height` bestimmt die Höhe ab der Glockenoberkante (Unterseite von A) bis zur Unterseite des Bodens; der aktuelle Wert 25 mm ergibt bei `mount_t = 5` die Bodenhöhe z = −30 mm. Der Boden ist 2 mm dick und hat eine Ø25-mm-Öffnung; bei `nut_d = 22` bleiben 1,5 mm radialer Abstand zur Spannmutter. Acht gekrümmte, gedrehte Leitflächen führen die Luft in die bestehende Spiralkammer und enden immer 1 mm unter der Glockenoberseite. Zum Drucken liegt der geschlossene Boden auf dem Bett; die Leitflächen wachsen daraus nach oben. Der Luftstrom ist konstruktiv geführt, aber die tatsächliche Saugleistung muss im Einsatz geprüft werden.
+
+Zur Kontrolle in OpenSCAD: `part = "ghost"` zeigt nur die Maschinen-Geister. `shroud_opacity` stellt die Deckkraft der Glocke in den Ansichten `assembly`, `shroud` und `section` ein (0 = durchsichtig, 1 = undurchsichtig).
 
 Bürstenlänge: **15 mm** für Fräser mit ca. 10 mm Auskraglänge, **25 mm** für ca. 20 mm.
 
@@ -103,6 +108,8 @@ Die Namen zeigen, wozu ein Parameter gehört: `mount_*` = Teil A, `shroud_*` = T
 | `mount_t` | 5 | Dicke von Teil A (zugleich Deckel der Glocke) |
 | `mount_back_w` | 80 | Breite der geraden Rückseite von Teil A |
 | `mount_seal_clear` | 0,25 | Spiel der Dichtfeder in der Nut, falls B zu stramm oder zu locker sitzt |
+
+In V2 (`dust-shroud-v2.scad`) bestimmt dagegen `shroud_height` die Glockenhöhe. `head_clearance` positioniert dort die dargestellte Spannmutter und legt die Glockenhöhe nicht fest.
 | `shroud_wall` | 2,4 | Wandstärke der Glocke |
 | `socket_*` | – | Maße und Geometrie der Click&Clean-Buchse |
 
@@ -124,5 +131,6 @@ B hat oben keinen eigenen Deckel, Teil A schließt die Kammer ab. Nur unter der 
 | Datei | Inhalt |
 |---|---|
 | `dust_shroud.scad` | Teil A und B (Hauptdatei) |
+| `dust-shroud-v2.scad` | alternative, bürstenlose Saugglocke |
 | `dust_brush.scad` | Teil C (Bürste) |
 | `export.sh` | erzeugt alle STL-Dateien in `out/` |

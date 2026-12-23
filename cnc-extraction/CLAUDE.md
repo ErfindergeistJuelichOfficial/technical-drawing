@@ -13,9 +13,10 @@ Parametrische CNC-Absaughaube (OpenSCAD) für eine Sorotec-CNC mit Fräsmotor SF
 ## Dateien
 
 - `dust_shroud.scad`: Teil A `mount()` und Teil B `shroud()`
+- `dust-shroud-v2.scad`: V2 mit unverändertem Teil A, geschlossener Boden und bis zu 8 gekrümmten Leitflächen
 - `dust_brush.scad`: Teil C, Bürste aus TPU 95A, Längen 15 und 25 mm
 - `out/absaugung_teil*.stl`: exportierte Druckteile, nach Geometrieänderungen neu erzeugen
-- `export.sh`: erzeugt alle fünf STL-Dateien in `out/`
+- `export.sh`: erzeugt alle sechs STL-Dateien in `out/`
 
 ## Feste Anschlussmaße
 
