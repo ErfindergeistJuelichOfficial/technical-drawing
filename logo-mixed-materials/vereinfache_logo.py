@@ -3,8 +3,15 @@
 
 OpenSCAD zerlegt die Bézierkurven beim Import in sehr viele Punkte (beim
 Schriftzug rund 22 000), was das Zusammenfügen von Platte und Schrift stark
-verlangsamt. Dieses Skript lässt OpenSCAD das SVG einlesen, vereinfacht die
-Umrisse mit shapely (Douglas-Peucker) und schreibt ein neues SVG.
+verlangsamt. Dieses Skript
+  1. lässt Inkscape den Pfad vereinigen ("Vereinigung"). Bei einer Schreibschrift
+     überlappen sich die Buchstaben. Die Füllregel des Originals ist nonzero,
+     die Überlappungen sind also gefüllt. Ohne die Vereinigung würden sie beim
+     Einlesen (even-odd) zu Löchern im Text.
+  2. lässt OpenSCAD das Ergebnis einlesen,
+  3. vereinfacht die Umrisse mit shapely (Douglas-Peucker) und schreibt ein neues SVG.
+
+Braucht inkscape (ab 1.0) und openscad im PATH.
 
 Aufruf:  python3 vereinfache_logo.py EIN.svg AUS.svg [Toleranz_mm]
 Toleranz in SVG-Einheiten (mm), Standard 0,01 (beim Schriftzug 0,023 mm
@@ -23,8 +30,13 @@ from shapely.geometry.polygon import orient
 def lies_openscad_polygone(svg_in: Path):
     with tempfile.TemporaryDirectory() as tmp:
         scad = Path(tmp) / "i.scad"
+        union = Path(tmp) / "union.svg"
         flat = Path(tmp) / "flat.svg"
-        scad.write_text(f'import("{svg_in.resolve()}");\n')
+        # Überlappungen nach der Füllregel des Originals auflösen (siehe oben)
+        subprocess.run(["inkscape", str(svg_in.resolve()), "--actions=select-all;path-union",
+                        "--export-plain-svg", f"--export-filename={union}"],
+                       check=True, capture_output=True)
+        scad.write_text(f'import("{union}");\n')
         subprocess.run(["openscad", "-o", str(flat), str(scad)],
                        check=True, capture_output=True)
         d = re.search(r' d="([^"]*)"', flat.read_text()).group(1)

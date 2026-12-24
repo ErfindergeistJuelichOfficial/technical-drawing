@@ -25,8 +25,9 @@ Platte B wird also aus `plate_t + relief` = 7 mm Material gefräst, Platte C ist
 | Werkzeug | Wofür |
 |---|---|
 | [OpenSCAD](https://openscad.org) ab 2021.01 | Modell und Export |
-| Python 3 | `stl_zu_3mf.py` (nur Standardbibliothek) |
-| [shapely](https://pypi.org/project/shapely/) | nur für `vereinfache_logo.py` (`pip install shapely`) |
+| Python 3 | `stl_zu_3mf.py` und `fraesplan.py` (nur Standardbibliothek) |
+| `rsvg-convert` (Paket librsvg) | Fräsplan als PDF in `export.sh` |
+| [shapely](https://pypi.org/project/shapely/) und [Inkscape](https://inkscape.org) ab 1.0 | nur für `vereinfache_logo.py` (`pip install shapely`) |
 | PrusaSlicer | zum Drucken (optional zum Prüfen) |
 
 Die Skripte sind für Linux und macOS geschrieben. Unter Windows funktionieren sie mit WSL oder Git Bash.
@@ -83,7 +84,7 @@ Funktioniert nur mit ASCII-STL, wie OpenSCAD sie schreibt. Die Bettmitte ist im 
 
 ### `vereinfache_logo.py` – Logo für schnelles Rendern verkleinern
 
-OpenSCAD zerlegt die Kurven des Schriftzug-SVG in rund 22 000 Punkte, was das Rendern stark bremst. Das Skript reduziert die Punktzahl auf etwa 2 900. Die Abweichung liegt bei 0,02 mm, das ist nicht sichtbar.
+OpenSCAD zerlegt die Kurven des Schriftzug-SVG in rund 19 000 Punkte, was das Rendern stark bremst. Das Skript reduziert die Punktzahl auf etwa 2 600. Die Abweichung liegt bei 0,02 mm, das ist nicht sichtbar. Vorher vereinigt es den Pfad mit Inkscape: In der Schreibschrift überlappen sich die Buchstaben, ohne diesen Schritt entstünden dort Löcher im Text.
 
 ```bash
 python3 vereinfache_logo.py logo_typeface_only_wide.svg logo_schriftzug_vereinfacht.svg 0.01
