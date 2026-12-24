@@ -7,7 +7,7 @@ Erzeugt im Ausgabeordner
                     pro Arbeitsgang, gemeinsamer Nullpunkt
 
 Aufruf (macht export.sh):
-  python3 fraesplan.py out frame_t=16 ledge_t=3 gear_pocket=4 bulb_pocket=3 rod_d=4
+  python3 fraesplan.py out frame_t=12 ledge_t=3 gear_pocket=4 bulb_pocket=3 rod_d=4
 
 Nur Standardbibliothek. Liest die LINE-Entities, die OpenSCAD 2021 schreibt.
 """
@@ -27,6 +27,7 @@ def fmt(x):
 
 T, POCKET = P["frame_t"], P["frame_t"] - P["ledge_t"]
 DURCH = T + 0.3   # 0,3 mm in die Opferplatte
+RAND = 10         # Rohteil: Zugabe je Seite zum Spannen
 # Reihenfolge = Fräsreihenfolge. Farbe = SVG-Farbe, aci = DXF-Farbnummer
 OPS = [
     dict(n="A1", f="A1_*.dxf", name="Tasche Zahnräder", tiefe=P["gear_pocket"],
@@ -164,8 +165,15 @@ def dim(xa, ya, xb, yb, text, off, vertical=False):
           'marker-start="url(#ar)" marker-end="url(#ar)"/>')
         a(f'<text x="{(xa + xb) / 2}" y="{ya2 - 1.2}" font-size="3.5" text-anchor="middle">{text}</text>')
 
-dim(X(x0), Y(y0), X(x1), Y(y0), f"{fmt(W)}", 10)
-dim(X(x0), Y(y1), X(x0), Y(y0), f"{fmt(H)}", -10, vertical=True)
+# Rohteil gestrichelt, Bemaßung außen; Außenkontur innen
+R = RAND
+a(f'<rect x="{X(x0-R)}" y="{Y(y1+R)}" width="{(W+2*R)*S}" height="{(H+2*R)*S}" fill="none" '
+  'stroke="#888" stroke-width="0.3" stroke-dasharray="2,1.2"/>')
+a(f'<text x="{X(x1+R)-1}" y="{Y(y1+R)-1.2}" font-size="2.8" fill="#666" text-anchor="end">Rohteil</text>')
+dim(X(x0), Y(y0), X(x1), Y(y0), f"{fmt(W)} Außenkontur", 10)
+dim(X(x0), Y(y1), X(x0), Y(y0), f"{fmt(H)} Außenkontur", -10, vertical=True)
+dim(X(x0-R), Y(y0-R), X(x1+R), Y(y0-R), f"{fmt(W+2*R)} Rohteil min.", 17)
+dim(X(x0-R), Y(y1+R), X(x0-R), Y(y0-R), f"{fmt(H+2*R)} Rohteil min.", -12, vertical=True)
 
 # Nullpunkt
 a(f'<g stroke="#000" stroke-width="0.3"><line x1="{X(0)-6}" y1="{Y(0)}" x2="{X(0)+6}" y2="{Y(0)}"/>'
@@ -205,7 +213,8 @@ tx, tyy = 205, 22
 a(f'<text x="{tx}" y="{tyy}" font-size="7" font-weight="bold">Teil A – Rahmen: Fräsplan Estlcam</text>')
 tyy += 8
 info = [
-    f"Rohteil: Brett {fmt(T)} mm, mindestens {fmt(W + 20)} × {fmt(H + 20)} mm (Außenkontur {fmt(W)} × {fmt(H)} + 10 mm Rand je Seite)",
+    f"Rohteil: Brett {fmt(T)} mm, mindestens {fmt(W + 2*RAND)} × {fmt(H + 2*RAND)} mm (gestrichelt)",
+    f"Fertiges Teil (Außenkontur): {fmt(W)} × {fmt(H)} mm, Rohteil = Außenkontur + {fmt(RAND)} mm je Seite.",
     "Nullpunkt X/Y: Mitte der Außenkontur (Kreuz in der Zeichnung). Alle DXF-Dateien teilen ihn.",
     "Nullpunkt Z: Oberseite des Bretts. Alle Tiefen sind von oben gemessen.",
     f"Brett genau {fmt(T)} mm stark: der Auflagesteg ist Brettstärke − {fmt(POCKET)} mm = {fmt(T - POCKET)} mm.",
@@ -235,7 +244,7 @@ notes = [
     "Tiefe in Estlcam je Bahn eintragen (Feld „Tiefe“), Zustellung je nach Fräser.",
     f"Bohrungen: {fmt(P['rod_d'])} mm sind größer als der 1/8\"-Fräser → als Innenkontur fräsen.",
     "Haltestege bei A5 und A6, sonst lösen sich Teile beim letzten Durchgang.",
-    "A3 ist ein Ring: A5 ist darin eine Insel. Nur den Ring auf 13 mm räumen, die Mitte trennt A5 heraus.",
+    f"A3 ist ein Ring: A5 ist darin eine Insel. Nur den Ring auf {fmt(POCKET)} mm räumen, die Mitte trennt A5 heraus.",
     "A_alle_ebenen.dxf: alle Konturen in einer Datei, Layer = Arbeitsgang + Tiefe.",
 ]
 a(f'<text x="{tx}" y="{tyy}" font-size="3.6" font-weight="bold">Hinweise</text>')

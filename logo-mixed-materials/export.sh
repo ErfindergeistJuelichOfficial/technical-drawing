@@ -18,8 +18,8 @@ fi
 
 # A – Rahmen (Holz, frame_t, CNC, alles von oben, eine Aufspannung)
 ex A_3d           A_rahmen.stl
-ex A_pocket_gear  A1_tasche_zahnraeder_4mm.dxf
-ex A_pocket_bulb  A2_tasche_gluehbirne_3mm.dxf
+ex A_pocket_gear  A1_tasche_zahnraeder_${gear_pocket}mm.dxf
+ex A_pocket_bulb  A2_tasche_gluehbirne_${bulb_pocket}mm.dxf
 ex A_pocket_plate A3_tasche_platten_${pocket}mm.dxf
 ex A_holes        A4_bohrung_M4_durch.dxf
 ex A_through      A5_durchbruch_innen_durch.dxf
@@ -31,7 +31,7 @@ rsvg-convert -f pdf -o out/A_fraesplan.pdf out/A_fraesplan.svg
 # B – Platte "Erfindergeist" (Holz ${stock_b} mm, CNC)
 ex B_3d           B_platte_erfindergeist.stl
 ex B_outline      B1_kontur_durchfraesen_${stock_b}mm.dxf
-ex B_text         B2_schrift_vcarve_4mm.dxf
+ex B_text         B2_schrift_vcarve_${relief}mm.dxf
 # C – Platte "Jülich" (PLA, 2 Farben): ein Objekt, zwei Teile, Extruder 1 + 2
 ex C_base         C_grundplatte.stl
 ex C_text         C_schrift.stl

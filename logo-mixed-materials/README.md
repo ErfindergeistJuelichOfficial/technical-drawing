@@ -4,21 +4,21 @@ Ein Wandschild mit dem Schriftzug **„Erfindergeist Jülich“** in einem organ
 
 | Teil | Was | Material / Fertigung |
 |---|---|---|
-| **A** | Rahmen | Holz 16 mm (`frame_t`), CNC, nur von oben in einer Aufspannung |
-| **B** | Platte links „Erfindergeist“, Schrift 4 mm erhaben | Holz 10 mm, CNC (V-Carve) |
+| **A** | Rahmen | Holz 12 mm (`frame_t`), CNC, nur von oben in einer Aufspannung |
+| **B** | Platte links „Erfindergeist“, Schrift 3 mm erhaben | Holz 7 mm, CNC (V-Carve) |
 | **C** | Platte rechts „Jülich“ | PLA zweifarbig: Platte dunkelbraun, Schrift signalgelb (RAL 1003) |
 | **E** | 2 Zahnräder (16 und 12 Zähne, Evolventen-Profil) | 3D-Druck oder CNC, 8 mm |
 | **F** | Glühbirne als Einleger | PLA einfarbig |
 
-Außenmaß ohne die überstehenden Zahnräder und die Glühbirne: 500 × 160 × 16 mm.
+Außenmaß ohne die überstehenden Zahnräder und die Glühbirne: 500 × 160 × 12 mm.
 
-Die Plattenstärke von B und C ergibt sich aus der Rahmenstärke, so dass die Schrift immer `text_recess` = 3 mm hinter der Rahmenvorderkante liegt:
+Die Plattenstärke von B und C ergibt sich aus der Rahmenstärke, so dass die Schrift immer `text_recess` = 2 mm hinter der Rahmenvorderkante liegt:
 
 ```
-plate_t = frame_t − ledge_t − relief − text_recess  →  16 − 3 − 4 − 3 = 6 mm
+plate_t = frame_t − ledge_t − relief − text_recess  →  12 − 3 − 3 − 2 = 4 mm
 ```
 
-Platte B wird also aus `plate_t + relief` = 10 mm Material gefräst, Platte C ist 10 mm hoch.
+Platte B wird also aus `plate_t + relief` = 7 mm Material gefräst, Platte C ist 7 mm hoch.
 
 ## Voraussetzungen
 
@@ -57,7 +57,7 @@ Zum Anschauen und Anpassen öffnest du `erfindergeist_rahmen.scad` in OpenSCAD:
 ```
 
 - Löscht `out/` und erzeugt alle Dateien neu (dauert etwa 25 s).
-- Liest Tiefen und Materialstärken aus dem Modell und schreibt sie in die Dateinamen, z. B. `A3_tasche_platten_13mm.dxf`. Nach einer Änderung von `frame_t` stimmen die Namen deshalb automatisch.
+- Liest Tiefen und Materialstärken aus dem Modell und schreibt sie in die Dateinamen, z. B. `A3_tasche_platten_9mm.dxf`. Nach einer Änderung von `frame_t` stimmen die Namen deshalb automatisch.
 - **Prüft vorher**, ob der Schriftzug die Zahnrad- oder Glühbirnen-Bereiche berührt. Ist das der Fall, bricht das Skript mit einer Fehlermeldung ab. Dann `logo_w` oder `logo_off` verkleinern bzw. verschieben.
 - Fügt die beiden Teile von Platte C automatisch zu einer zweifarbigen 3MF-Datei zusammen (siehe unten).
 
@@ -101,7 +101,7 @@ Alles wird von oben gefräst, in einer Aufspannung. Reihenfolge von flach nach t
 |---|---|
 | `A1_tasche_zahnraeder_4mm.dxf` | Tasche 4 mm |
 | `A2_tasche_gluehbirne_3mm.dxf` | Taschen 3 mm (1/8"-Fräser) |
-| `A3_tasche_platten_13mm.dxf` | Tasche 13 mm (`frame_t − ledge_t`), nur der Ring über dem Steg (A5 ist eine Insel). Darunter bleibt ein 3 mm Auflagesteg. |
+| `A3_tasche_platten_9mm.dxf` | Tasche 9 mm (`frame_t − ledge_t`), nur der Ring über dem Steg (A5 ist eine Insel). Darunter bleibt ein 3 mm Auflagesteg. |
 | `A4_bohrung_M4_durch.dxf` | Bohrungen 4 mm, durch |
 | `A5_durchbruch_innen_durch.dxf` | Durchbruch innerhalb des Stegs |
 | `A6_aussenkontur_durch.dxf` | Außenkontur, durch |
@@ -109,12 +109,12 @@ Alles wird von oben gefräst, in einer Aufspannung. Reihenfolge von flach nach t
 | `A_fraesplan.pdf` / `.svg` | Fräsplan zum Ausdrucken: Außenmaße, Nullpunkt, Tiefe, Fräser und Estlcam-Werkzeug je Arbeitsgang, Koordinaten der Bohrungen |
 | `A_alle_ebenen.dxf` | alle Konturen A1–A6 in einer Datei, ein Layer pro Arbeitsgang (Name enthält die Tiefe) |
 
-### Teil B – Platte „Erfindergeist“ (CNC, 10-mm-Platte)
+### Teil B – Platte „Erfindergeist“ (CNC, 7-mm-Platte)
 
 | Datei | Arbeitsgang |
 |---|---|
-| `B2_schrift_vcarve_4mm.dxf` | V-Carve mit flachem Boden in 4 mm Tiefe. Hintergrund mit 6-mm- oder 1/8"-Fräser ausräumen, Kanten mit dem 30°-V-Bit. |
-| `B1_kontur_durchfraesen_10mm.dxf` | Kontur, durch |
+| `B2_schrift_vcarve_3mm.dxf` | V-Carve mit flachem Boden in 3 mm Tiefe. Hintergrund mit 6-mm- oder 1/8"-Fräser ausräumen, Kanten mit dem 30°-V-Bit. |
+| `B1_kontur_durchfraesen_7mm.dxf` | Kontur, durch |
 
 ### Teil C – Platte „Jülich“ (3D-Druck)
 
@@ -122,7 +122,7 @@ Alles wird von oben gefräst, in einer Aufspannung. Reihenfolge von flach nach t
 - Es ist **ein Objekt mit zwei Teilen**, Grundplatte (Extruder 1) und Schrift (Extruder 2).
 - Die Lage stimmt schon, ausrichten ist nicht nötig.
 - Ein anderer Kopf lässt sich in der Objektliste pro Teil in der Spalte „Extruder“ wählen.
-- Die Schrift oben drucken. Gewechselt wird nur einmal, ab 6 mm Höhe (`plate_t`).
+- Die Schrift oben drucken. Gewechselt wird nur einmal, ab 4 mm Höhe (`plate_t`).
 
 ### Teil E – Zahnräder
 
@@ -138,7 +138,7 @@ Alles wird von oben gefräst, in einer Aufspannung. Reihenfolge von flach nach t
 2. Die Zahnräder aufstecken und mit Unterlegscheibe und Hutmutter locker sichern. Sie drehen frei, weil die Bohrung 4,3 mm groß ist.
 3. Die Glühbirnen-Einleger in ihre Taschen kleben.
 4. Platten B und C von vorn einlegen. Sie liegen auf dem Steg.
-5. Die Platten mit dem Steg verkleben oder von hinten mit kurzen Schrauben (z. B. 3 × 8 mm) durch den Steg befestigen. Sonst fallen sie an der Wand nach vorn heraus.
+5. Die Platten mit dem Steg verkleben oder von hinten mit kurzen Schrauben durch den Steg befestigen. Sie dürfen höchstens Steg + Platte − 1 mm lang sein (3 + 4 − 1 = 6 mm, z. B. 3 × 6 mm), sonst kommen sie vorn heraus. Sonst fallen sie an der Wand nach vorn heraus.
 
 ## Wichtige Parameter
 

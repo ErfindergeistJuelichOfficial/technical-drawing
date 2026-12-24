@@ -21,7 +21,7 @@ export_rot = 90;   // Drehung aller Exportteile um Z (Grad), Gesamtansicht bleib
 outer_w   = 500;
 outer_h   = 160;
 wall      = 10;    // sichtbare Rahmenbreite
-frame_t   = 16;    // Plattenstärke (CNC max. 20)
+frame_t   = 12;    // Plattenstärke (CNC max. 20)
 ledge_t   = 3;     // Auflagesteg unten, trägt die Platten
 ledge_w   = 8;     // so weit greift der Steg unter die Platten
 pocket_r  = 3.2;   // kleinster Innenradius (6-mm-Fräser)
@@ -29,8 +29,8 @@ corner_r  = 8;     // Außenecken
 organic_r = 6;     // Hohlkehle, wo Zahnrad-/Glühbirnen-Scheibe in den Rahmen übergeht
 
 /* [Platten – B / C] */
-relief      = 4;   // Schrift steht vor
-text_recess = 3;   // Schrift liegt so weit hinter der Rahmenvorderkante
+relief      = 3;   // Schrift steht vor
+text_recess = 2;   // Schrift liegt so weit hinter der Rahmenvorderkante
 fit_gap   = 0.4;   // Luft Platte <-> Tasche
 split_gap = 0.25;  // Luft je Seite an der Trennfuge
 
@@ -110,7 +110,7 @@ echo(str("Rahmen ", outer_w, " x ", outer_h, " x ", frame_t,
 // von export.sh für die Dateinamen gelesen
 echo(str("EXPORT pocket=", frame_t - ledge_t, " stock_b=", plate_t + relief, " plate=", plate_t,
          " frame_t=", frame_t, " ledge_t=", ledge_t, " gear_pocket=", gear_pocket,
-         " bulb_pocket=", bulb_pocket, " rod_d=", rod_d));
+         " bulb_pocket=", bulb_pocket, " rod_d=", rod_d, " relief=", relief));
 assert(plate_t >= 4, "Platten zu dünn: frame_t vergrößern oder ledge_t/relief/text_recess verkleinern");
 assert(export_rot % 90 == 0, "export_rot muss ein Vielfaches von 90 sein");
 c_quer = (export_rot / 90) % 2 != 0;   // C liegt gedreht auf dem Bett
