@@ -108,7 +108,9 @@ bulb_c  = [W2, H2] + bulb_pos;
 echo(str("Rahmen ", outer_w, " x ", outer_h, " x ", frame_t,
          " | Platten ", plate_t, " + Schrift ", relief, " | Teil C ", c_w_max, " x ", plate_h));
 // von export.sh für die Dateinamen gelesen
-echo(str("EXPORT pocket=", frame_t - ledge_t, " stock_b=", plate_t + relief, " plate=", plate_t));
+echo(str("EXPORT pocket=", frame_t - ledge_t, " stock_b=", plate_t + relief, " plate=", plate_t,
+         " frame_t=", frame_t, " ledge_t=", ledge_t, " gear_pocket=", gear_pocket,
+         " bulb_pocket=", bulb_pocket, " rod_d=", rod_d));
 assert(plate_t >= 4, "Platten zu dünn: frame_t vergrößern oder ledge_t/relief/text_recess verkleinern");
 assert(export_rot % 90 == 0, "export_rot muss ein Vielfaches von 90 sein");
 c_quer = (export_rot / 90) % 2 != 0;   // C liegt gedreht auf dem Bett

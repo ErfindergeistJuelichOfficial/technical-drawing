@@ -106,6 +106,8 @@ Alles wird von oben gefräst, in einer Aufspannung. Reihenfolge von flach nach t
 | `A5_durchbruch_innen_durch.dxf` | Durchbruch innerhalb des Stegs |
 | `A6_aussenkontur_durch.dxf` | Außenkontur, durch |
 | `A_rahmen.stl` | 3D-Modell zur Kontrolle oder für 3D-CAM |
+| `A_fraesplan.pdf` / `.svg` | Fräsplan zum Ausdrucken: Außenmaße, Nullpunkt, Tiefe, Fräser und Estlcam-Werkzeug je Arbeitsgang, Koordinaten der Bohrungen |
+| `A_alle_ebenen.dxf` | alle Konturen A1–A6 in einer Datei, ein Layer pro Arbeitsgang (Name enthält die Tiefe) |
 
 ### Teil B – Platte „Erfindergeist“ (CNC, 10-mm-Platte)
 
@@ -160,6 +162,7 @@ Alle Parameter stehen oben in `erfindergeist_rahmen.scad`, gruppiert für den Op
 | Datei | Inhalt |
 |---|---|
 | `erfindergeist_rahmen.scad` | das parametrische Modell |
+| `fraesplan.py` | erzeugt aus den A-DXF-Dateien den Fräsplan und die DXF mit allen Ebenen (wird von `export.sh` aufgerufen) |
 | `export.sh` | erzeugt alle Fertigungsdateien in `out/` |
 | `stl_zu_3mf.py` | STL-Dateien zu einer mehrfarbigen PrusaSlicer-3MF zusammenfügen |
 | `vereinfache_logo.py` | Punktzahl des Schriftzug-SVG reduzieren |

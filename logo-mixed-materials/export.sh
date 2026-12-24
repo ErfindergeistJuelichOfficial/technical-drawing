@@ -24,6 +24,10 @@ ex A_pocket_plate A3_tasche_platten_${pocket}mm.dxf
 ex A_holes        A4_bohrung_M4_durch.dxf
 ex A_through      A5_durchbruch_innen_durch.dxf
 ex A_outline      A6_aussenkontur_durch.dxf
+# Fräsplan mit Maßen, Tiefen und Estlcam-Arbeitsgängen (+ DXF mit allen Ebenen)
+python3 fraesplan.py out frame_t=$frame_t ledge_t=$ledge_t gear_pocket=$gear_pocket \
+    bulb_pocket=$bulb_pocket rod_d=$rod_d
+rsvg-convert -f pdf -o out/A_fraesplan.pdf out/A_fraesplan.svg
 # B – Platte "Erfindergeist" (Holz ${stock_b} mm, CNC)
 ex B_3d           B_platte_erfindergeist.stl
 ex B_outline      B1_kontur_durchfraesen_${stock_b}mm.dxf

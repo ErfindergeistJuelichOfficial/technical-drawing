@@ -6,11 +6,11 @@ Parametrisches OpenSCAD-Modell eines Wandschilds „Erfindergeist Jülich“: Ho
 
 Das Modell, die Skripte und die Doku hängen zusammen. Prüfe nach jeder Änderung, ob Folgendes angepasst werden muss:
 
-- **`export.sh`**: wenn in der `.scad` ein `part` dazukommt, umbenannt wird oder wegfällt. Tiefen und Stärken in Dateinamen (`pocket`, `stock_b`) liest `export.sh` aus der `EXPORT`-Echo-Zeile der `.scad`. Neue maßabhängige Namen dort ergänzen, nicht fest in `export.sh` eintragen.
+- **`export.sh`**: wenn in der `.scad` ein `part` dazukommt, umbenannt wird oder wegfällt. Tiefen und Stärken in Dateinamen (`pocket`, `stock_b`) liest `export.sh` aus der `EXPORT`-Echo-Zeile der `.scad`. Neue maßabhängige Namen dort ergänzen, nicht fest in `export.sh` eintragen. Dieselbe Zeile liefert die Tiefen für `fraesplan.py`. Ändern sich Arbeitsgänge oder Fräser von Teil A, die Liste `OPS` in `fraesplan.py` anpassen.
 - **`README.md`**: die Tabellen für Teile, Ausgabedateien (Fräsreihenfolge), Montage und Parameter, außerdem Maße im Text (z. B. Außenmaß, Steg, Einleger-Anzahl).
 - **Die `part`-Liste** in der Customizer-Zeile der `.scad` muss zu den `if (part == …)`-Zweigen am Dateiende passen.
 - **`CLAUDE.md`**: diese Datei, wenn sich Randbedingungen oder Abläufe ändern.
-- **Skripte** (`stl_zu_3mf.py`, `vereinfache_logo.py`): Docstring und Aufrufbeispiel aktuell halten. Ändert sich ein Aufruf, auch README und `export.sh` anpassen.
+- **Skripte** (`stl_zu_3mf.py`, `vereinfache_logo.py`, `fraesplan.py`): Docstring und Aufrufbeispiel aktuell halten. Ändert sich ein Aufruf, auch README und `export.sh` anpassen.
 
 ## Prüfen
 
