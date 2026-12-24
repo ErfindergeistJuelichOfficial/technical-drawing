@@ -101,7 +101,7 @@ Alles wird von oben gefräst, in einer Aufspannung. Reihenfolge von flach nach t
 |---|---|
 | `A1_tasche_zahnraeder_4mm.dxf` | Tasche 4 mm |
 | `A2_tasche_gluehbirne_3mm.dxf` | Taschen 3 mm (1/8"-Fräser) |
-| `A3_tasche_platten_13mm.dxf` | Tasche 13 mm (`frame_t − ledge_t`), darunter bleibt ein 3 mm Auflagesteg |
+| `A3_tasche_platten_13mm.dxf` | Tasche 13 mm (`frame_t − ledge_t`), nur der Ring über dem Steg (A5 ist eine Insel). Darunter bleibt ein 3 mm Auflagesteg. |
 | `A4_bohrung_M4_durch.dxf` | Bohrungen 4 mm, durch |
 | `A5_durchbruch_innen_durch.dxf` | Durchbruch innerhalb des Stegs |
 | `A6_aussenkontur_durch.dxf` | Außenkontur, durch |

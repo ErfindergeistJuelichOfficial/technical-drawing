@@ -278,7 +278,8 @@ if (part == "E2_3d")         linear_extrude(gear_t) E2_2d();
 if (part == "F_3d")          F3d();
 // 2D für CAM, alles von oben gefräst
 if (part == "A_outline")     outline2d();
-if (part == "A_pocket_plate") plate_pocket2d();
+// nur der Ring über dem Steg: die Mitte fällt mit A_through ohnehin heraus
+if (part == "A_pocket_plate") difference() { plate_pocket2d(); through2d(); }
 if (part == "A_through")     through2d();
 if (part == "A_pocket_gear") gear_pocket2d();
 if (part == "A_pocket_bulb") bulb_pocket2d();

@@ -33,7 +33,7 @@ OPS = [
          werkz="6 mm Schaftfräser", est="Tasche", col="#4c9be8", aci=5),
     dict(n="A2", f="A2_*.dxf", name="Taschen Glühbirne", tiefe=P["bulb_pocket"],
          werkz='1/8" Schaftfräser', est="Tasche", col="#f9a800", aci=2),
-    dict(n="A3", f="A3_*.dxf", name="Tasche Platten", tiefe=POCKET,
+    dict(n="A3", f="A3_*.dxf", name="Tasche Platten (Ring)", tiefe=POCKET,
          werkz="6 mm Schaftfräser", est="Tasche", col="#a0703c", aci=30),
     dict(n="A4", f="A4_*.dxf", name=f"Bohrungen Ø{fmt(P['rod_d'])}", tiefe=DURCH,
          werkz='1/8" Schaftfräser', est="Innenkontur (Loch)", col="#d62728", aci=1),
@@ -111,7 +111,11 @@ with open(os.path.join(out, "A_alle_ebenen.dxf"), "w") as f:
         w(0, "LAYER", 2, op["layer"], 70, 0, 62, op["aci"], 6, "CONTINUOUS")
     w(0, "ENDTAB", 0, "ENDSEC", 0, "SECTION", 2, "ENTITIES")
     for op in OPS:
-        for (a, b) in op["segs"]:
+        segs = op["segs"]
+        if op["n"] == "A3":   # Innenkante von A3 = A5: nur einmal (als A5) schreiben
+            l = max(op["loops"], key=lambda l: (lambda b: (b[2] - b[0]) * (b[3] - b[1]))(bbox([l])))
+            segs = list(zip(l, l[1:] + l[:1]))
+        for (a, b) in segs:
             w(0, "LINE", 8, op["layer"], 62, op["aci"], 10, a[0], 20, a[1], 11, b[0], 21, b[1])
     w(0, "ENDSEC", 0, "EOF")
 
@@ -231,6 +235,7 @@ notes = [
     "Tiefe in Estlcam je Bahn eintragen (Feld „Tiefe“), Zustellung je nach Fräser.",
     f"Bohrungen: {fmt(P['rod_d'])} mm sind größer als der 1/8\"-Fräser → als Innenkontur fräsen.",
     "Haltestege bei A5 und A6, sonst lösen sich Teile beim letzten Durchgang.",
+    "A3 ist ein Ring: A5 ist darin eine Insel. Nur den Ring auf 13 mm räumen, die Mitte trennt A5 heraus.",
     "A_alle_ebenen.dxf: alle Konturen in einer Datei, Layer = Arbeitsgang + Tiefe.",
 ]
 a(f'<text x="{tx}" y="{tyy}" font-size="3.6" font-weight="bold">Hinweise</text>')
